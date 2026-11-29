@@ -83,8 +83,10 @@ def onInstall():
 	if previousPlaceMarkersPath.is_dir():
 		migratePickleToYaml(previousPlaceMarkersPath)
 		copyTree(previousPlaceMarkersPath, placeMarkersPath)
-	defaultFolder = config.conf["placeMarkers"]["defaultFolder"]
-	if defaultFolder:
-		defaultFolderPath = Path(defaultFolder)
-		if defaultFolderPath.is_dir():
-			migratePickleToYaml(defaultFolderPath)
+	try:
+		defaultFolder = config.conf["placeMarkers"]["defaultFolder"]
+	except KeyError:
+		return
+	defaultFolderPath = Path(defaultFolder)
+	if defaultFolderPath.is_dir():
+		migratePickleToYaml(defaultFolderPath)
